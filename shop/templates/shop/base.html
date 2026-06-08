@@ -20,6 +20,8 @@
 <body>
 <nav>
     <a href="{% url 'product_list' %}">PyShop</a>
+    <a href="{% url 'product_filter_by_category' %}">카테고리 필터</a>
+    <a href="{% url 'product_sort' %}">정렬</a>
 </nav>
 {% block content %}{% endblock %}
 </body>
