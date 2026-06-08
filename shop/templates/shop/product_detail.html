@@ -1,0 +1,11 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ product.name }} - PyShop{% endblock %}
+
+{% block content %}
+<a href="{% url 'product_list' %}">&larr; 목록으로</a>
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p class="price">{{ product.price }}원 (재고 {{ product.stock }}개)</p>
+<p>카테고리: {{ product.category.name }}</p>
+{% endblock %}

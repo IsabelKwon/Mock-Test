@@ -1,0 +1,19 @@
+{% extends "shop/base.html" %}
+
+{% block title %}상품 목록 - PyShop{% endblock %}
+
+{% block content %}
+<h1>상품 목록</h1>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
+        <p>{{ product.category.name }}</p>
+        <p class="price">{{ product.price }}원</p>
+    </div>
+    {% empty %}
+    <p>등록된 상품이 없습니다.</p>
+    {% endfor %}
+</div>
+{% endblock %}

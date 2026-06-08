@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}PyShop{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid #ddd; padding-bottom: 1rem; }
+        nav a { text-decoration: none; color: #333; font-weight: bold; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+        .product-card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+        .product-card h3 { margin-top: 0; }
+        .price { color: #c0392b; font-weight: bold; }
+        form.inline { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        input, select, button { padding: 0.4rem; }
+        .messages { list-style: none; padding: 0; }
+        .messages li { padding: 0.5rem; background: #fdecea; border: 1px solid #f5c6cb; border-radius: 4px; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'product_list' %}">PyShop</a>
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>
