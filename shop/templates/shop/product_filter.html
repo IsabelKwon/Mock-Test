@@ -1,0 +1,41 @@
+{% extends "shop/base.html" %}
+
+{% block title %}상품 필터/정렬 - PyShop{% endblock %}
+
+{% block content %}
+{% if mode == "category" %}
+    <h1>카테고리별 상품</h1>
+    <form class="inline" method="get" action="{% url 'product_filter_by_category' %}">
+        <select name="category">
+            <option value="">카테고리 선택</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" {% if category_id == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">필터</button>
+    </form>
+{% else %}
+    <h1>상품 정렬</h1>
+    <form class="inline" method="get" action="{% url 'product_sort' %}">
+        <select name="sort">
+            <option value="name" {% if sort == "name" %}selected{% endif %}>이름</option>
+            <option value="price" {% if sort == "price" %}selected{% endif %}>가격</option>
+            <option value="stock" {% if sort == "stock" %}selected{% endif %}>재고</option>
+        </select>
+        <select name="order">
+            <option value="ASC" {% if order == "ASC" %}selected{% endif %}>오름차순</option>
+            <option value="DESC" {% if order == "DESC" %}selected{% endif %}>내림차순</option>
+        </select>
+        <button type="submit">정렬</button>
+    </form>
+{% endif %}
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-top: 1rem;">
+    <tr><th>ID</th><th>이름</th><th>가격</th><th>재고</th></tr>
+    {% for row in results %}
+    <tr>
+        {% for col in row %}<td>{{ col }}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
