@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+
+{% block title %}상품 검색 - PyShop{% endblock %}
+
+{% block content %}
+<h1>상품 검색</h1>
+
+<form class="inline" method="get" action="{% url 'product_search' %}">
+    <input type="text" name="q" value="{{ keyword }}" placeholder="상품명 또는 설명 검색">
+    <button type="submit">검색</button>
+</form>
+
+{% if keyword %}
+<p>"{{ keyword }}" 검색 결과: {{ results|length }}건</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <tr><th>ID</th><th>이름</th><th>설명</th><th>가격</th><th>재고</th><th>카테고리ID</th></tr>
+    {% for row in results %}
+    <tr>
+        {% for col in row %}<td>{{ col }}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
