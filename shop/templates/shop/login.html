@@ -1,0 +1,21 @@
+{% extends "shop/base.html" %}
+
+{% block title %}로그인 - PyShop{% endblock %}
+
+{% block content %}
+<h1>로그인</h1>
+
+{% if logged_in_as %}
+    <p>{{ logged_in_as }}님으로 로그인되었습니다.</p>
+{% else %}
+    {% if error %}
+    <ul class="messages"><li>{{ error }}</li></ul>
+    {% endif %}
+    <form class="inline" method="post" action="{% url 'login' %}" style="flex-direction: column; max-width: 320px;">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="아이디" required>
+        <input type="password" name="password" placeholder="비밀번호" required>
+        <button type="submit">로그인</button>
+    </form>
+{% endif %}
+{% endblock %}
